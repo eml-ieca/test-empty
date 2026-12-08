@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="./style.css">
+  <title>Tonal · Diario-calendario de trabajo</title>
+</head>
+<body>
+
+  <!-- Contenedor principal de la aplicación -->
+  <div class="contenedor-app">
+
+    <!-- 1. Encabezado: nombre, fecha y reloj -->
+    <header class="encabezado">
+      <div class="encabezado-info">
+        <h1 class="app-titulo">Tonal</h1>
+        <p class="fecha-actual">Lunes 14 de diciembre</p>
+      </div>
+      <div class="reloj">11:20</div>
+    </header>
+
+    <!-- 2. Navegación por pestañas -->
+    <nav class="navegacion-pestanas" aria-label="Vistas principales">
+      <ul class="lista-pestanas">
+        <li class="pestana-item">
+          <button type="button" class="pestana-boton pestana-activa" aria-current="page">PLAN</button>
+        </li>
+        <li class="pestana-item">
+          <button type="button" class="pestana-boton">MÉTRICAS</button>
+        </li>
+        <li class="pestana-item">
+          <button type="button" class="pestana-boton">AJUSTES</button>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="contenido-principal">
+
+      <!-- 3. Sección "Mi día": lista por horas de 08:00 a 19:00 -->
+      <section class="seccion-mi-dia" aria-label="Agenda del día por horas">
+        <ul class="lista-horas">
+
+          <!-- Bloque 08:00 - 09:00 (Horario libre) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">08:00 - 09:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+          <!-- Bloque 09:00 - 10:00 (Actividad 1) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">09:00 - 10:00</span>
+            <div class="espacio-actividad">
+              <article class="tarjeta-actividad estado-terminada">
+                <h2 class="actividad-nombre">Revisar reporte semanal</h2>
+                <p class="actividad-estado">Terminada</p>
+                <span class="actividad-etiqueta">Reportes</span>
+              </article>
+            </div>
+          </li>
+
+          <!-- Bloque 10:00 - 11:00 (Actividad 2) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">10:00 - 11:00</span>
+            <div class="espacio-actividad">
+              <article class="tarjeta-actividad estado-por-atender">
+                <h2 class="actividad-nombre">Llamada con proveedor</h2>
+                <p class="actividad-estado">Por atender</p>
+                <span class="actividad-etiqueta">Proveedores</span>
+              </article>
+            </div>
+          </li>
+
+          <!-- Bloque 11:00 - 12:00 (Línea de hora actual) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">11:00 - 12:00</span>
+            <div class="espacio-actividad">
+              <!-- 5. Indicador de hora actual -->
+              <div class="linea-ahora">
+                <span class="punto-ahora"></span>
+                <span class="texto-ahora">Ahora · 11:20</span>
+              </div>
+            </div>
+          </li>
+
+          <!-- Bloque 12:00 - 13:00 (Actividad 3 - Duración 2 horas) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">12:00 - 13:00</span>
+            <div class="espacio-actividad">
+              <article class="tarjeta-actividad tarjeta-dos-horas estado-planeada">
+                <h2 class="actividad-nombre">Comité de riesgos</h2>
+                <p class="actividad-estado">Planeada</p>
+                <span class="actividad-etiqueta">Reuniones</span>
+              </article>
+            </div>
+          </li>
+
+          <!-- Bloque 13:00 - 14:00 (Ocupado por Comité de riesgos) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">13:00 - 14:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+          <!-- Bloque 14:00 - 15:00 (Horario libre) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">14:00 - 15:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+          <!-- Bloque 15:00 - 16:00 (Horario libre) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">15:00 - 16:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+          <!-- Bloque 16:00 - 17:00 (Actividad 4) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">16:00 - 17:00</span>
+            <div class="espacio-actividad">
+              <article class="tarjeta-actividad estado-planeada">
+                <h2 class="actividad-nombre">Preparar presentación</h2>
+                <p class="actividad-estado">Planeada</p>
+                <span class="actividad-etiqueta">Reportes</span>
+              </article>
+            </div>
+          </li>
+
+          <!-- Bloque 17:00 - 18:00 (Horario libre) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">17:00 - 18:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+          <!-- Bloque 18:00 - 19:00 (Horario libre) -->
+          <li class="fila-hora">
+            <span class="etiqueta-hora">18:00 - 19:00</span>
+            <div class="espacio-actividad"></div>
+          </li>
+
+        </ul>
+      </section>
+
+      <!-- Barra inferior: navegación entre días y botón flotante "Atender" -->
+      <div class="barra-inferior">
+        
+        <!-- Flechas para cambiar de día -->
+        <div class="navegacion-dias">
+          <button type="button" class="boton-dia">&lsaquo; Hoy</button>
+          <button type="button" class="boton-dia">Mañana &rsaquo;</button>
+        </div>
+
+        <!-- 6. Botón redondo flotante para atender pendientes -->
+        <button type="button" class="boton-atender" aria-label="Atender 1 actividad pendiente">
+          <span class="icono-atender">&#10003;</span>
+          <span class="texto-atender">Atender</span>
+          <span class="contador-atender">1</span>
+        </button>
+
+      </div>
+
+    </main>
+
+  </div>
+
+</body>
+</html>
